@@ -1,0 +1,54 @@
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow"><i class="pi pi-book"></i> AVG Bookstore</span>
+    <h1>Welcome back</h1>
+    <p class="lead">Your snapshot of inventory, purchasing and sales — all in one place.</p>
+  </div>
+  <a class="hero-cta" routerLink="/sales/invoices/new">
+    <i class="pi pi-shopping-bag"></i>
+    <span>New Sale</span>
+  </a>
+</header>
+
+<section class="kpis">
+  @for (k of kpis(); track k.key) {
+    <a class="kpi" [routerLink]="k.route" [style.--accent]="k.accent">
+      <span class="kpi-icon"><i [class]="k.icon"></i></span>
+      <span class="kpi-body">
+        <span class="kpi-value">
+          @if (k.value === null) {
+            {{ loadingKpis() ? '…' : '—' }}
+          } @else {
+            {{ k.value }}
+          }
+        </span>
+        <span class="kpi-label">{{ k.label }}</span>
+      </span>
+      <i class="pi pi-arrow-up-right kpi-arrow"></i>
+    </a>
+  }
+</section>
+
+<section class="modules">
+  <div class="section-head">
+    <h2 class="section-title">Modules</h2>
+    <span class="section-sub">Jump into any workspace</span>
+  </div>
+  <div class="tiles">
+    @for (m of modules; track m.title) {
+      @if (m.route) {
+        <a class="tile" [routerLink]="m.route">
+          <span class="tile-icon"><i [class]="m.icon"></i></span>
+          <span class="title">{{ m.title }}</span>
+          <span class="badge live">Live</span>
+        </a>
+      } @else {
+        <div class="tile pending">
+          <span class="tile-icon"><i [class]="m.icon"></i></span>
+          <span class="title">{{ m.title }}</span>
+          <span class="badge">Phase {{ m.phase }}</span>
+        </div>
+      }
+    }
+  </div>
+</section>

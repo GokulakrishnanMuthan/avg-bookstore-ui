@@ -1,0 +1,50 @@
+<div class="page-header">
+  <h1>Purchase Approvals</h1>
+</div>
+
+<p-table
+  [value]="rows()"
+  [loading]="loading()"
+  [paginator]="true"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Invoice</th>
+      <th>Vendor</th>
+      <th>Date</th>
+      <th class="num">Amount</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.invoiceNumber }}</td>
+      <td>{{ row.vendorName }}</td>
+      <td>{{ row.purchaseDateStr }}</td>
+      <td class="num">{{ row.purchaseAmount }}</td>
+      <td><p-tag [value]="row.status" [severity]="statusSeverity(row.status)" /></td>
+      <td class="actions">
+        <p-button icon="pi pi-eye" [text]="true" (onClick)="view(row)" ariaLabel="View" />
+        @if (row.status === 'Approved') {
+          <p-button
+            icon="pi pi-inbox"
+            [text]="true"
+            (onClick)="receive(row)"
+            ariaLabel="Receive goods"
+          />
+        }
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6">No purchases awaiting action.</td>
+    </tr>
+  </ng-template>
+</p-table>

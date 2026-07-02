@@ -1,0 +1,57 @@
+<div class="page-header">
+  <h1>Purchase Approval</h1>
+</div>
+
+@if (detail(); as d) {
+  <section class="card summary">
+    <div><label>Vendor</label><span>{{ d.vendorName }}</span></div>
+    <div><label>Invoice</label><span>{{ d.invoiceNumber }}</span></div>
+    <div><label>Date</label><span>{{ d.purchaseDateStr }}</span></div>
+    <div><label>Amount</label><span>{{ d.purchaseAmount }}</span></div>
+    <div><label>Status</label><span>{{ d.status || d.purchaseBillingStatus }}</span></div>
+  </section>
+
+  <section class="card">
+    <p-table [value]="d.lines || []" [loading]="loading()" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Item Code</th>
+          <th>Description</th>
+          <th class="num">Cost Price</th>
+          <th class="num">Qty</th>
+          <th class="num">Amount</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-l>
+        <tr>
+          <td>{{ l.itemCode }}</td>
+          <td>{{ l.itemShortDescription }}</td>
+          <td class="num">{{ l.productCostPrice }}</td>
+          <td class="num">{{ l.purchaseQuantity }}</td>
+          <td class="num">{{ l.purchaseAmount }}</td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="5">No line items.</td></tr>
+      </ng-template>
+    </p-table>
+  </section>
+
+  <section class="card">
+    <div class="field">
+      <label for="reason">Reason (required to reject)</label>
+      <textarea pTextarea id="reason" rows="2" [(ngModel)]="reason"></textarea>
+    </div>
+    <div class="actions">
+      <p-button type="button" label="Back" severity="secondary" [text]="true" (onClick)="cancel()" />
+      <p-button
+        label="Reject"
+        severity="danger"
+        icon="pi pi-times"
+        [loading]="acting()"
+        (onClick)="reject()"
+      />
+      <p-button label="Approve" icon="pi pi-check" [loading]="acting()" (onClick)="approve()" />
+    </div>
+  </section>
+}

@@ -1,0 +1,69 @@
+<div class="page-header">
+  <h1>Sales Invoices</h1>
+  <p-button label="New Sale" icon="pi pi-plus" (onClick)="newSale()" />
+</div>
+
+<p-table
+  #dt
+  [value]="rows()"
+  [loading]="loading()"
+  [paginator]="true"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [globalFilterFields]="['invoiceNumber', 'customerName', 'salesInvoiceBillingStatus']"
+  dataKey="transactionId"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="caption">
+    <p-iconField iconPosition="left">
+      <p-inputIcon styleClass="pi pi-search" />
+      <input pInputText type="text" placeholder="Search invoices" (input)="applyFilter($any($event.target).value)" />
+    </p-iconField>
+  </ng-template>
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Invoice</th>
+      <th>Customer</th>
+      <th>Date</th>
+      <th class="num">Net Amount</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.invoiceNumber }}</td>
+      <td>{{ row.customerName }}</td>
+      <td>{{ row.transactionDateStr }}</td>
+      <td class="num">{{ row.transactionNetAmount }}</td>
+      <td>
+        <p-tag
+          [value]="row.salesInvoiceBillingStatus"
+          [severity]="isDraft(row) ? 'warn' : 'success'"
+        />
+      </td>
+      <td class="actions">
+        <p-button icon="pi pi-print" [text]="true" (onClick)="print(row)" ariaLabel="Print" />
+        <p-button
+          icon="pi pi-pencil"
+          [text]="true"
+          [disabled]="!isDraft(row)"
+          (onClick)="edit(row)"
+          ariaLabel="Edit"
+        />
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6">No invoices found.</td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="summary">
+    <div class="row-count">Total Records: {{ rows().length }}</div>
+  </ng-template>
+</p-table>

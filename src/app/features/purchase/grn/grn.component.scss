@@ -1,0 +1,55 @@
+.page-header {
+  margin-bottom: 1rem;
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color, #e5e7eb);
+  margin-bottom: 1.5rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+  }
+
+  span {
+    font-weight: 600;
+  }
+}
+
+.num {
+  text-align: right;
+}
+
+.qty {
+  width: 6rem;
+  text-align: right;
+
+  &.invalid {
+    border-color: var(--p-red-500, #ef4444);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

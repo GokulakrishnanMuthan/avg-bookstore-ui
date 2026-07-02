@@ -1,0 +1,64 @@
+<div class="page-header">
+  <h1>Inventory Items</h1>
+  <p-button label="New Item" icon="pi pi-plus" (onClick)="newItem()" />
+</div>
+
+<p-table
+  #dt
+  [value]="items()"
+  [loading]="loading()"
+  [paginator]="true"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [globalFilterFields]="['itemCode', 'itemISBNCode', 'itemShortDescription', 'author']"
+  dataKey="itemID"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="caption">
+    <p-iconField iconPosition="left">
+      <p-inputIcon styleClass="pi pi-search" />
+      <input
+        pInputText
+        type="text"
+        placeholder="Search items"
+        (input)="applyFilter($any($event.target).value)"
+      />
+    </p-iconField>
+  </ng-template>
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Item Code</th>
+      <th>ISBN</th>
+      <th>Description</th>
+      <th>Author</th>
+      <th class="num">Sell Price</th>
+      <th class="num">Available Qty</th>
+      <th></th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.itemCode }}</td>
+      <td>{{ row.itemISBNCode }}</td>
+      <td>{{ row.itemShortDescription }}</td>
+      <td>{{ row.author }}</td>
+      <td class="num">{{ row.itemSellPrice }}</td>
+      <td class="num">{{ row.itemAvailableQuantity }}</td>
+      <td class="actions">
+        <p-button icon="pi pi-pencil" [text]="true" (onClick)="edit(row)" ariaLabel="Edit" />
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="7">No items found.</td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="summary">
+    <div class="row-count">Total Records: {{ items().length }}</div>
+  </ng-template>
+</p-table>

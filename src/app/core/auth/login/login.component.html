@@ -1,0 +1,53 @@
+<div class="login-page">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1>AVG Bookstore</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    @if (serverUp() === false) {
+      <div class="server-banner" role="alert">
+        <i class="pi pi-exclamation-triangle"></i>
+        <div class="server-banner-text">
+          <strong>Server unavailable</strong>
+          <span>Cannot reach the AVG application. Please try again shortly.</span>
+        </div>
+        <button type="button" class="retry" (click)="retryServer()" [disabled]="checkingServer()">
+          {{ checkingServer() ? 'Checking…' : 'Retry' }}
+        </button>
+      </div>
+    }
+
+    <div class="field">
+      <label for="userId">Username</label>
+      <input pInputText id="userId" type="text" formControlName="userId" autocomplete="username" placeholder="Enter your username" />
+      @if (form.controls.userId.touched && form.controls.userId.invalid) {
+        <small class="error">
+          @if (form.controls.userId.errors?.['required']) { Username is required. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <p-password
+        id="password"
+        formControlName="password"
+        [feedback]="false"
+        [toggleMask]="true"
+        inputStyleClass="w-full"
+        styleClass="w-full"
+        autocomplete="current-password"
+      />
+      @if (form.controls.password.touched && form.controls.password.errors?.['required']) {
+        <small class="error">Password is required.</small>
+      }
+    </div>
+
+    <p-button
+      type="submit"
+      label="Login"
+      [loading]="submitting()"
+      [disabled]="serverUp() === false"
+      styleClass="w-full login-btn"
+    />
+  </form>
+</div>

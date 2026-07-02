@@ -1,0 +1,163 @@
+<div class="page-header">
+  <h1>New Purchase Order</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <section class="card">
+    <div class="grid">
+      <div class="field">
+        <label for="vendor">Vendor <span class="req">*</span></label>
+        <p-select
+          inputId="vendor"
+          formControlName="publisherID"
+          [options]="vendors()"
+          optionLabel="publisherName"
+          optionValue="publisherID"
+          [filter]="true"
+          placeholder="Select vendor"
+          styleClass="w-full"
+          (onChange)="onVendorChange($event.value)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="invoiceNumber">Invoice Number</label>
+        <input pInputText id="invoiceNumber" formControlName="invoiceNumber" />
+      </div>
+
+      <div class="field">
+        <label for="purchaseDate">Purchase Date <span class="req">*</span></label>
+        <p-datepicker
+          inputId="purchaseDate"
+          formControlName="purchaseDate"
+          dateFormat="dd-mm-yy"
+          [showIcon]="true"
+          styleClass="w-full"
+        />
+      </div>
+
+      <div class="field">
+        <label for="paymentMode">Payment Mode <span class="req">*</span></label>
+        <p-select
+          inputId="paymentMode"
+          formControlName="transactionPaymentMode"
+          [options]="paymentModes"
+          optionLabel="label"
+          optionValue="metaId"
+          placeholder="Select mode"
+          styleClass="w-full"
+        />
+      </div>
+    </div>
+
+    @if (selectedVendor(); as v) {
+      <div class="vendor-detail">
+        <span>{{ v.publisherAddressLine1 }}</span>
+        <span>{{ v.publisherCity }} {{ v.publisherState }} {{ v.publisherZipCode }}</span>
+        <span>{{ v.publisherContactPhone }}</span>
+        <span>{{ v.publisherContactEmail }}</span>
+      </div>
+    }
+
+    <!-- Payment-specific fields -->
+    @if (isCard()) {
+      <div class="grid payment-specifics">
+        <div class="field">
+          <label>Card Holder Name <span class="req">*</span></label>
+          <input pInputText formControlName="cardHolderName" />
+        </div>
+        <div class="field">
+          <label>Card Type <span class="req">*</span></label>
+          <input pInputText formControlName="cardType" />
+        </div>
+        <div class="field">
+          <label>Last 4 Digits <span class="req">*</span></label>
+          <input pInputText formControlName="cardLastFourDigits" maxlength="4" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label>Expiry <span class="req">*</span></label>
+          <input pInputText formControlName="cardExpiry" placeholder="MM/YY" />
+        </div>
+      </div>
+    } @else if (isCheque()) {
+      <div class="grid payment-specifics">
+        <div class="field">
+          <label>Cheque / DD Number <span class="req">*</span></label>
+          <input pInputText formControlName="chequeDDNumber" />
+        </div>
+        <div class="field">
+          <label>Cheque Date <span class="req">*</span></label>
+          <input pInputText formControlName="chequeDate" placeholder="dd-mm-yyyy" />
+        </div>
+      </div>
+    } @else if (isNeft()) {
+      <div class="grid payment-specifics">
+        <div class="field">
+          <label>NEFT Ref No. <span class="req">*</span></label>
+          <input pInputText formControlName="neftRefNo" />
+        </div>
+        <div class="field">
+          <label>NEFT Date <span class="req">*</span></label>
+          <input pInputText formControlName="neftDate" placeholder="dd-mm-yyyy" />
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="card">
+    <h2>Line Items</h2>
+    <p-table
+      [value]="linesView()"
+      [loading]="loadingProducts()"
+      [paginator]="true"
+      [rows]="10"
+      styleClass="p-datatable-sm"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Item Code</th>
+          <th>Description</th>
+          <th class="num">Cost Price</th>
+          <th class="num">Available</th>
+          <th class="num">Order Qty</th>
+          <th class="num">Amount</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-row>
+        <tr [formGroup]="row">
+          <td>{{ row.controls.itemCode.value }}</td>
+          <td>{{ row.controls.itemShortDescription.value }}</td>
+          <td class="num">{{ row.controls.productCostPrice.value }}</td>
+          <td class="num">{{ row.controls.availableQuantity.value }}</td>
+          <td class="num">
+            <input
+              pInputText
+              class="qty"
+              formControlName="purchaseQuantity"
+              inputmode="numeric"
+              (input)="onQtyChange(row)"
+            />
+          </td>
+          <td class="num">{{ row.controls.purchaseAmount.value }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">Select a vendor to load products.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+    <div class="net-total">
+      <span>Net Amount</span>
+      <strong>{{ net().toFixed(2) }}</strong>
+    </div>
+  </section>
+
+  <div class="actions">
+    <p-button type="button" label="Cancel" severity="secondary" [text]="true" (onClick)="cancel()" />
+    <p-button type="submit" label="Save Order" icon="pi pi-check" [loading]="saving()" />
+  </div>
+</form>

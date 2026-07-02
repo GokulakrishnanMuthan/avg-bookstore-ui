@@ -1,0 +1,93 @@
+.page-header {
+  margin-bottom: 1rem;
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color, #e5e7eb);
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.payment-specifics {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--p-content-border-color, #e5e7eb);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .req {
+    color: var(--p-red-500, #ef4444);
+  }
+
+  input {
+    width: 100%;
+  }
+}
+
+.vendor-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.num {
+  text-align: right;
+}
+
+.qty {
+  width: 5rem;
+  text-align: right;
+}
+
+.net-total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+
+  strong {
+    min-width: 8rem;
+    text-align: right;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .w-full {
+  width: 100%;
+}

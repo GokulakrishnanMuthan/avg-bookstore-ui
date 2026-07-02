@@ -1,0 +1,57 @@
+<div class="page-header">
+  <h1>Sales Register</h1>
+</div>
+
+<section class="card">
+  <form class="filter" [formGroup]="form">
+    <div class="field">
+      <label for="fromDate">From Date</label>
+      <p-datepicker inputId="fromDate" formControlName="fromDate" dateFormat="dd-mm-yy" [showIcon]="true" />
+    </div>
+    <div class="field">
+      <label for="toDate">To Date</label>
+      <p-datepicker inputId="toDate" formControlName="toDate" dateFormat="dd-mm-yy" [showIcon]="true" />
+    </div>
+    <div class="filter-actions">
+      <p-button label="Search" icon="pi pi-search" (onClick)="search()" />
+      <p-button label="PDF" icon="pi pi-file-pdf" severity="secondary" (onClick)="exportPdf()" />
+      <p-button label="Excel" icon="pi pi-file-excel" severity="secondary" (onClick)="exportExcel()" />
+      <p-button label="Print" icon="pi pi-print" severity="secondary" [text]="true" (onClick)="print()" />
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <p-table
+    [value]="rows()"
+    [loading]="loading()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    styleClass="p-datatable-sm"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Invoice</th>
+        <th>Customer</th>
+        <th>Date</th>
+        <th class="num">Net Amount</th>
+        <th>Status</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        <td>{{ row.invoiceNumber }}</td>
+        <td>{{ row.customerName }}</td>
+        <td>{{ row.transactionDateStr }}</td>
+        <td class="num">{{ row.transactionNetAmount }}</td>
+        <td>{{ row.salesInvoiceBillingStatus }}</td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5">{{ searched() ? 'No records for the selected range.' : 'Choose a date range and search.' }}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>

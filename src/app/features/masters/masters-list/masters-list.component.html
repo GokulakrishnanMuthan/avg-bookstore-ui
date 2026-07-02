@@ -1,0 +1,62 @@
+<div class="page-header">
+  <h1>{{ cfg.plural }}</h1>
+  <p-button [label]="'New ' + cfg.label" icon="pi pi-plus" (onClick)="newRecord()" />
+</div>
+
+<p-table
+  #dt
+  [value]="rows()"
+  [loading]="loading()"
+  [paginator]="true"
+  [rows]="10"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [globalFilterFields]="['publisherCode', 'publisherName', 'publisherContactPhone', 'publisherContactEmail']"
+  dataKey="publisherID"
+  styleClass="p-datatable-sm"
+>
+  <ng-template pTemplate="caption">
+    <p-iconField iconPosition="left">
+      <p-inputIcon styleClass="pi pi-search" />
+      <input
+        pInputText
+        type="text"
+        [placeholder]="'Search ' + cfg.plural.toLowerCase()"
+        (input)="applyFilter($any($event.target).value)"
+      />
+    </p-iconField>
+  </ng-template>
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Code</th>
+      <th>Name</th>
+      <th>Contact Person</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th></th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.publisherCode }}</td>
+      <td>{{ row.publisherName }}</td>
+      <td>{{ row.contactPerson }}</td>
+      <td>{{ row.publisherContactPhone }}</td>
+      <td>{{ row.publisherContactEmail }}</td>
+      <td class="actions">
+        <p-button icon="pi pi-pencil" [text]="true" (onClick)="edit(row)" ariaLabel="Edit" />
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="6">No {{ cfg.plural.toLowerCase() }} found.</td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="summary">
+    <div class="row-count">Total Records: {{ rows().length }}</div>
+  </ng-template>
+</p-table>

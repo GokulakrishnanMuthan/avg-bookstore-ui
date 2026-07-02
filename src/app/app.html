@@ -1,0 +1,10 @@
+<p-toast position="top-right" />
+<p-confirmDialog />
+
+@if (loading.isLoading()) {
+  <div class="global-spinner">
+    <p-progressSpinner strokeWidth="4" ariaLabel="Loading" />
+  </div>
+}
+
+<router-outlet />

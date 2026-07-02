@@ -1,0 +1,128 @@
+<div class="page-header">
+  <h1>{{ isEdit() ? 'Edit Item' : 'New Item' }}</h1>
+</div>
+
+<form class="item-form" [formGroup]="form" (ngSubmit)="save()">
+  <div class="grid">
+    <div class="field">
+      <label for="itemCode">Item Code</label>
+      <input pInputText id="itemCode" formControlName="itemCode" />
+    </div>
+
+    <div class="field">
+      <label for="itemISBNCode">ISBN</label>
+      <input pInputText id="itemISBNCode" formControlName="itemISBNCode" />
+    </div>
+
+    <div class="field">
+      <label for="itemShortDescription">Short Description</label>
+      <input pInputText id="itemShortDescription" formControlName="itemShortDescription" />
+    </div>
+
+    <div class="field">
+      <label for="author">Author</label>
+      <input pInputText id="author" formControlName="author" />
+    </div>
+
+    <div class="field span-2">
+      <label for="itemDescription">Description</label>
+      <textarea pTextarea id="itemDescription" rows="2" formControlName="itemDescription"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="itemPublishedBy">Published By</label>
+      <p-select
+        inputId="itemPublishedBy"
+        formControlName="itemPublishedBy"
+        [options]="publishers()"
+        optionLabel="publisherName"
+        optionValue="publisherID"
+        [filter]="true"
+        placeholder="Select publisher"
+        styleClass="w-full"
+        [showClear]="true"
+      />
+    </div>
+
+    <div class="field">
+      <label for="itemCategory">Category</label>
+      <input pInputText id="itemCategory" formControlName="itemCategory" />
+    </div>
+
+    <div class="field">
+      <label for="language">Language</label>
+      <input pInputText id="language" formControlName="language" />
+    </div>
+
+    <div class="field">
+      <label for="itemUOMCode">UOM</label>
+      <input pInputText id="itemUOMCode" formControlName="itemUOMCode" />
+    </div>
+
+    <div class="field">
+      <label for="itemType">Type</label>
+      <input pInputText id="itemType" formControlName="itemType" />
+    </div>
+
+    <div class="field">
+      <label for="itemCostPrice">Cost Price</label>
+      <input pInputText id="itemCostPrice" formControlName="itemCostPrice" inputmode="decimal" />
+    </div>
+
+    <div class="field">
+      <label for="itemSellPrice">Sell Price</label>
+      <input pInputText id="itemSellPrice" formControlName="itemSellPrice" inputmode="decimal" />
+    </div>
+
+    <div class="field">
+      <label for="maximumDiscount">Max Discount (%)</label>
+      <input pInputText id="maximumDiscount" formControlName="maximumDiscount" inputmode="decimal" />
+    </div>
+
+    <div class="field">
+      <label for="minOrderQty">Min Order Qty</label>
+      <input pInputText id="minOrderQty" formControlName="minOrderQty" inputmode="numeric" />
+    </div>
+
+    <div class="field">
+      <label for="maxOrderQty">Max Order Qty</label>
+      <input pInputText id="maxOrderQty" formControlName="maxOrderQty" inputmode="numeric" />
+    </div>
+
+    <div class="field">
+      <label for="itemAvailableQuantity">Available Qty</label>
+      <input
+        pInputText
+        id="itemAvailableQuantity"
+        formControlName="itemAvailableQuantity"
+        inputmode="numeric"
+      />
+    </div>
+
+    <div class="field">
+      <label for="itemReorderLevel">Reorder Level</label>
+      <input
+        pInputText
+        id="itemReorderLevel"
+        formControlName="itemReorderLevel"
+        inputmode="numeric"
+      />
+    </div>
+
+    <div class="field">
+      <label for="itemStorageLocation">Storage Location</label>
+      <input pInputText id="itemStorageLocation" formControlName="itemStorageLocation" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <p-button
+      type="button"
+      label="Cancel"
+      severity="secondary"
+      [text]="true"
+      (onClick)="cancel()"
+    />
+    <p-button type="submit" label="Save" icon="pi pi-check" [loading]="saving()" />
+  </div>
+</form>

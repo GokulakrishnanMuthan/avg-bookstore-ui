@@ -1,0 +1,17 @@
+<header class="app-header">
+  <div class="brand">
+    <i class="pi pi-book"></i>
+    <span class="store-name">{{ company()?.companyName || 'AVG Bookstore' }}</span>
+  </div>
+  <p-button
+    label="Logout"
+    icon="pi pi-sign-out"
+    severity="secondary"
+    [text]="true"
+    (onClick)="logout()"
+  />
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

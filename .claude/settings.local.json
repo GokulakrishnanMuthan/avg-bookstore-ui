@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install *)",
+      "PowerShell(npx ng test --watch=false 2>&1 | Select-Object -Last 50)",
+      "PowerShell(npx ng test --watch=false 2>&1 | Select-Object -Last 20)",
+      "PowerShell(npx ng build --configuration development 2>&1 | Select-Object -Last 40)",
+      "PowerShell(npx ng test --watch=false 2>&1 | Select-Object -Last 12)",
+      "PowerShell(npx ng build --configuration development 2>&1 | Select-Object -Last 30)",
+      "PowerShell(npx ng test --watch=false 2>&1 | Select-Object -Last 8)",
+      "PowerShell(npx ng build --configuration development 2>&1 | Select-Object -Last 45)",
+      "PowerShell(npx vitest run 2>&1 | Select-Object -Last 25)",
+      "PowerShell(npx ng test --no-watch 2>&1 | Select-Object -Last 30)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:8080/AVG/app/user/avgAuthentication\" -Method POST -Body '{\"userId\":\"x\",\"password\":\"y\"}' -ContentType \"application/json\" -TimeoutSec 5 -UseBasicParsing; \"STATUS: $\\($r.StatusCode\\)\"; \"BODY: $\\($r.Content.Substring\\(0,[Math]::Min\\(300,$r.Content.Length\\)\\)\\)\" } catch { \"ERROR: $\\($_.Exception.Message\\)\" })"
+    ]
+  }
+}

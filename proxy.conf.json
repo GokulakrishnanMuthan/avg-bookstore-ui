@@ -1,0 +1,7 @@
+{
+  "/app": {
+    "target": "http://localhost:8080/AVG",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

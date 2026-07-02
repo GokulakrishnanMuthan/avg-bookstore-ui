@@ -1,0 +1,116 @@
+<div class="page-header">
+  <h1>{{ isEdit() ? 'Edit ' + cfg.label : 'New ' + cfg.label }}</h1>
+</div>
+
+<form class="master-form" [formGroup]="form" (ngSubmit)="save()">
+  <div class="grid">
+    <div class="field">
+      <label for="publisherCode">Code <span class="req">*</span></label>
+      <input pInputText id="publisherCode" formControlName="publisherCode" />
+      @if (form.controls.publisherCode.touched && form.controls.publisherCode.errors?.['required']) {
+        <small class="error">Code is required.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="publisherName">Name <span class="req">*</span></label>
+      <input pInputText id="publisherName" formControlName="publisherName" />
+      @if (form.controls.publisherName.touched && form.controls.publisherName.errors?.['required']) {
+        <small class="error">Name is required.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="contactPerson">Contact Person</label>
+      <input pInputText id="contactPerson" formControlName="contactPerson" />
+    </div>
+
+    <div class="field">
+      <label for="publisherContactPhone">Phone <span class="req">*</span></label>
+      <input pInputText id="publisherContactPhone" formControlName="publisherContactPhone" inputmode="tel" />
+      @if (
+        form.controls.publisherContactPhone.touched &&
+        form.controls.publisherContactPhone.errors?.['required']
+      ) {
+        <small class="error">Phone is required.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="publisherContactEmail">Email <span class="req">*</span></label>
+      <input pInputText id="publisherContactEmail" formControlName="publisherContactEmail" type="email" />
+      @if (form.controls.publisherContactEmail.touched && form.controls.publisherContactEmail.invalid) {
+        <small class="error">
+          @if (form.controls.publisherContactEmail.errors?.['required']) { Email is required. }
+          @else if (form.controls.publisherContactEmail.errors?.['emailFormat']) { Enter a valid email. }
+        </small>
+      }
+    </div>
+
+    <div class="field span-2">
+      <label for="publisherAddressLine1">Address Line 1 <span class="req">*</span></label>
+      <input pInputText id="publisherAddressLine1" formControlName="publisherAddressLine1" />
+      @if (
+        form.controls.publisherAddressLine1.touched &&
+        form.controls.publisherAddressLine1.errors?.['required']
+      ) {
+        <small class="error">Address Line 1 is required.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="publisherAddressLine2">Address Line 2</label>
+      <input pInputText id="publisherAddressLine2" formControlName="publisherAddressLine2" />
+    </div>
+
+    <div class="field">
+      <label for="publisherAddressLine3">Address Line 3</label>
+      <input pInputText id="publisherAddressLine3" formControlName="publisherAddressLine3" />
+    </div>
+
+    <div class="field">
+      <label for="publisherCity">City</label>
+      <input pInputText id="publisherCity" formControlName="publisherCity" />
+    </div>
+
+    <div class="field">
+      <label for="publisherState">State</label>
+      <input pInputText id="publisherState" formControlName="publisherState" />
+    </div>
+
+    <div class="field">
+      <label for="publisherZipCode">Pin Code</label>
+      <input pInputText id="publisherZipCode" formControlName="publisherZipCode" inputmode="numeric" />
+    </div>
+
+    <div class="field">
+      <label for="beneficiaryName">Beneficiary Name</label>
+      <input pInputText id="beneficiaryName" formControlName="beneficiaryName" />
+    </div>
+
+    <div class="field">
+      <label for="bankName">Bank Name</label>
+      <input pInputText id="bankName" formControlName="bankName" />
+    </div>
+
+    <div class="field">
+      <label for="accountNumber">Account Number</label>
+      <input pInputText id="accountNumber" formControlName="accountNumber" inputmode="numeric" />
+    </div>
+
+    <div class="field">
+      <label for="ifscCode">IFSC Code</label>
+      <input pInputText id="ifscCode" formControlName="ifscCode" />
+    </div>
+
+    <div class="field">
+      <label for="chequesPayableTo">Cheques Payable To</label>
+      <input pInputText id="chequesPayableTo" formControlName="chequesPayableTo" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <p-button type="button" label="Cancel" severity="secondary" [text]="true" (onClick)="cancel()" />
+    <p-button type="submit" label="Save" icon="pi pi-check" [loading]="saving()" />
+  </div>
+</form>

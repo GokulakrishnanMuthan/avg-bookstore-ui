@@ -1,0 +1,22 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.actions {
+  text-align: right;
+  width: 3rem;
+}
+
+.row-count {
+  text-align: right;
+  font-size: 0.85rem;
+  color: #6b7280;
+}

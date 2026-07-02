@@ -1,0 +1,74 @@
+/* Global styles */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Utility: hide from print explicitly. */
+.no-print {
+  @media print {
+    display: none !important;
+  }
+}
+
+/**
+ * Print styling (Phase F). Strip the app chrome so reports/invoices print clean:
+ * hide the header, toast, spinner, and interactive controls; flatten the page to
+ * white; keep tables readable and avoid breaking rows across pages.
+ */
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  /* App chrome & interactive controls */
+  .app-header,
+  p-toast,
+  .p-toast,
+  p-confirmdialog,
+  .global-spinner,
+  .p-button,
+  p-button,
+  .filter-actions,
+  .actions,
+  .lines-head p-select,
+  .p-paginator {
+    display: none !important;
+  }
+
+  /* Remove the constrained layout padding/shadows for full-width print. */
+  .app-main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 0 1rem !important;
+  }
+
+  /* Keep table rows intact across page breaks. */
+  table {
+    width: 100% !important;
+    border-collapse: collapse;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid #ccc;
+  }
+}

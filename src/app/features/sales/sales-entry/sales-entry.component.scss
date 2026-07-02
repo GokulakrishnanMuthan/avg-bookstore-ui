@@ -1,0 +1,122 @@
+.page-header {
+  margin-bottom: 1rem;
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color, #e5e7eb);
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.payment-specifics {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--p-content-border-color, #e5e7eb);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .req {
+    color: var(--p-red-500, #ef4444);
+  }
+  input {
+    width: 100%;
+  }
+  &.span-2 {
+    grid-column: span 2;
+  }
+}
+
+.ship-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+
+  .ship-same {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+.lines-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.num {
+  text-align: right;
+}
+.cell {
+  width: 5rem;
+  text-align: right;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-top: 1rem;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 16rem;
+  }
+  .grand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-top: 1px solid var(--p-content-border-color, #e5e7eb);
+    padding-top: 0.35rem;
+  }
+}
+
+:host ::ng-deep .w-full {
+  width: 100%;
+}
+:host ::ng-deep .add-product {
+  min-width: 280px;
+}

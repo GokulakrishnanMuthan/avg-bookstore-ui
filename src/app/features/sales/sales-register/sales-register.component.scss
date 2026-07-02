@@ -1,0 +1,42 @@
+.page-header {
+  margin-bottom: 1rem;
+  h1 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+}
+
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--p-content-border-color, #e5e7eb);
+  margin-bottom: 1.5rem;
+}
+
+.filter {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.num {
+  text-align: right;
+}

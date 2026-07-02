@@ -1,0 +1,168 @@
+<div class="page-header">
+  <h1>{{ isEdit() ? 'Edit Sale' : 'New Sale (POS)' }}</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+  <!-- Customer -->
+  <section class="card">
+    <h2>Customer</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Phone <span class="req">*</span></label>
+        <input pInputText formControlName="customerPhone" inputmode="tel" maxlength="10" />
+      </div>
+      <div class="field">
+        <label>Name <span class="req">*</span></label>
+        <input pInputText formControlName="customerName" />
+      </div>
+      <div class="field">
+        <label>Email @if (form.controls.billingType.value === 'email') { <span class="req">*</span> }</label>
+        <input pInputText formControlName="customerEMail" type="email" />
+      </div>
+      <div class="field">
+        <label>Date <span class="req">*</span></label>
+        <p-datepicker formControlName="transactionDate" dateFormat="dd-mm-yy" [showIcon]="true" styleClass="w-full" />
+      </div>
+      <div class="field span-2">
+        <label>Address <span class="req">*</span></label>
+        <input pInputText formControlName="customerAddress" />
+      </div>
+      <div class="field">
+        <label>City</label>
+        <input pInputText formControlName="customerCity" />
+      </div>
+      <div class="field">
+        <label>State</label>
+        <input pInputText formControlName="customerState" />
+      </div>
+      <div class="field">
+        <label>Country</label>
+        <input pInputText formControlName="customerCountry" />
+      </div>
+      <div class="field">
+        <label>Pin Code</label>
+        <input pInputText formControlName="customerZipCode" inputmode="numeric" />
+      </div>
+      <div class="field">
+        <label>Billing Type</label>
+        <p-select formControlName="billingType" [options]="billingTypes" optionLabel="label" optionValue="metaId" styleClass="w-full" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment & delivery -->
+  <section class="card">
+    <h2>Payment &amp; Delivery</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Payment Mode <span class="req">*</span></label>
+        <p-select formControlName="transactionPaymentMode" [options]="paymentModes" optionLabel="label" optionValue="metaId" placeholder="Select mode" styleClass="w-full" />
+      </div>
+      <div class="field">
+        <label>Delivery Mode <span class="req">*</span></label>
+        <p-select formControlName="transactionDeliveryMode" [options]="deliveryModes" optionLabel="label" optionValue="metaId" styleClass="w-full" />
+      </div>
+      <div class="field">
+        <label>Delivery / Packing Charge</label>
+        <input pInputText formControlName="deliveryCharge" inputmode="decimal" (input)="onDeliveryChargeChange()" />
+      </div>
+    </div>
+
+    @if (isCard()) {
+      <div class="grid payment-specifics">
+        <div class="field"><label>Card Holder Name <span class="req">*</span></label><input pInputText formControlName="cardHolderName" /></div>
+        <div class="field"><label>Card Type <span class="req">*</span></label><input pInputText formControlName="cardType" /></div>
+        <div class="field"><label>Last 4 Digits <span class="req">*</span></label><input pInputText formControlName="cardLastFourDigits" maxlength="4" inputmode="numeric" /></div>
+        <div class="field"><label>Expiry <span class="req">*</span></label><input pInputText formControlName="cardExpiry" placeholder="MM/YY" /></div>
+      </div>
+    } @else if (isCheque()) {
+      <div class="grid payment-specifics">
+        <div class="field"><label>Cheque / DD Number <span class="req">*</span></label><input pInputText formControlName="chequeDDNumber" /></div>
+        <div class="field"><label>Cheque Date <span class="req">*</span></label><input pInputText formControlName="chequeDate" placeholder="dd-mm-yyyy" /></div>
+      </div>
+    } @else if (isNeft()) {
+      <div class="grid payment-specifics">
+        <div class="field"><label>NEFT Ref No. <span class="req">*</span></label><input pInputText formControlName="neftRefNo" /></div>
+        <div class="field"><label>NEFT Date <span class="req">*</span></label><input pInputText formControlName="neftDate" placeholder="dd-mm-yyyy" /></div>
+      </div>
+    }
+
+    @if (needsShipping()) {
+      <div class="ship-head">
+        <h3>Shipping</h3>
+        <label class="ship-same">
+          <p-checkbox formControlName="shipSameAsCustomer" [binary]="true" (onChange)="copyShipFromCustomer()" />
+          Same as customer
+        </label>
+      </div>
+      <div class="grid payment-specifics">
+        <div class="field"><label>Name <span class="req">*</span></label><input pInputText formControlName="shippToName" /></div>
+        <div class="field"><label>Phone <span class="req">*</span></label><input pInputText formControlName="shippToPhone" inputmode="tel" /></div>
+        <div class="field span-2"><label>Address <span class="req">*</span></label><input pInputText formControlName="shippToAddress" /></div>
+        <div class="field"><label>City <span class="req">*</span></label><input pInputText formControlName="shippToCity" /></div>
+        <div class="field"><label>State <span class="req">*</span></label><input pInputText formControlName="shippToState" /></div>
+        <div class="field"><label>Country <span class="req">*</span></label><input pInputText formControlName="shippToCountry" /></div>
+        <div class="field"><label>Pin Code <span class="req">*</span></label><input pInputText formControlName="shippToZipCode" inputmode="numeric" /></div>
+      </div>
+    }
+  </section>
+
+  <!-- Line items -->
+  <section class="card">
+    <div class="lines-head">
+      <h2>Books</h2>
+      <p-select
+        [options]="store().products"
+        [(ngModel)]="addProductId"
+        [ngModelOptions]="{ standalone: true }"
+        optionLabel="itemShortDescription"
+        optionValue="itemID"
+        [filter]="true"
+        placeholder="Add a book…"
+        styleClass="add-product"
+        (onChange)="onAddProduct($event.value)"
+      />
+    </div>
+
+    <p-table [value]="linesView()" styleClass="p-datatable-sm">
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Code</th>
+          <th>Description</th>
+          <th class="num">Rate</th>
+          <th class="num">Qty</th>
+          <th class="num">Disc %</th>
+          <th class="num">Disc Amt</th>
+          <th class="num">Amount</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-row let-i="rowIndex">
+        <tr [formGroup]="row">
+          <td>{{ row.controls.itemCode.value }}</td>
+          <td>{{ row.controls.itemShortDescription.value }}</td>
+          <td class="num">{{ row.controls.transactionRate.value }}</td>
+          <td class="num"><input pInputText class="cell" formControlName="transactionQuantity" inputmode="numeric" (input)="onQtyChange(row)" /></td>
+          <td class="num"><input pInputText class="cell" formControlName="transactionDiscountPercentage" inputmode="decimal" (input)="onDiscPctChange(row)" /></td>
+          <td class="num"><input pInputText class="cell" formControlName="transactionDiscountAmount" inputmode="decimal" (input)="onDiscAmtChange(row)" /></td>
+          <td class="num">{{ row.controls.transactionAmount.value }}</td>
+          <td class="actions"><p-button icon="pi pi-trash" [text]="true" severity="danger" (onClick)="removeLine(i)" ariaLabel="Remove" /></td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr><td colspan="8">Add books using the selector above.</td></tr>
+      </ng-template>
+    </p-table>
+
+    <div class="totals">
+      <div><span>Subtotal</span><strong>{{ subtotal().toFixed(2) }}</strong></div>
+      <div><span>Total Discount</span><strong>{{ totalDiscount().toFixed(2) }}</strong></div>
+      <div class="grand"><span>Grand Total</span><strong>{{ grandTotal().toFixed(2) }}</strong></div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <p-button type="button" label="Cancel" severity="secondary" [text]="true" (onClick)="cancel()" />
+    <p-button type="submit" label="Save Sale" icon="pi pi-check" [loading]="saving()" />
+  </div>
+</form>
